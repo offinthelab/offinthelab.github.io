@@ -12,6 +12,10 @@
   --bg-dark: var(--navy-deep);
   --surface-light: #FFFFFF;
   --surface-dark: var(--navy);
+  --callout-bg-light: #F0F9FF;
+  --callout-bg-dark: rgba(56, 189, 248, 0.08);
+  --callout-border-light: rgba(2, 132, 199, 0.22);
+  --callout-border-dark: rgba(56, 189, 248, 0.28);
   --grid-line-light: rgba(11, 31, 58, 0.055);
   --grid-line-dark: rgba(56, 189, 248, 0.07);
   --border-light: rgba(11, 31, 58, 0.12);
@@ -28,12 +32,16 @@
   --button-bg-hover-dark: var(--sky-hover-dark);
   --button-fg-light: #FFFFFF;
   --button-fg-dark: var(--navy-deep);
+  --secondary-hover-light: rgba(11, 31, 58, 0.06);
+  --secondary-hover-dark: rgba(148, 163, 184, 0.14);
   --shadow-light: 0 20px 50px -24px rgba(11, 31, 58, 0.22);
   --shadow-dark: 0 24px 60px -24px rgba(0, 0, 0, 0.65);
 
   /* Fallback tokens for browsers without light-dark() support */
   --bg: var(--bg-light);
   --surface: var(--surface-light);
+  --callout-bg: var(--callout-bg-light);
+  --callout-border: var(--callout-border-light);
   --grid-line: var(--grid-line-light);
   --border: var(--border-light);
   --text: var(--text-light);
@@ -42,11 +50,14 @@
   --button-bg: var(--button-bg-light);
   --button-bg-hover: var(--button-bg-hover-light);
   --button-fg: var(--button-fg-light);
+  --secondary-hover: var(--secondary-hover-light);
   --shadow: var(--shadow-light);
 
   @media (prefers-color-scheme: dark) {
     --bg: var(--bg-dark);
     --surface: var(--surface-dark);
+    --callout-bg: var(--callout-bg-dark);
+    --callout-border: var(--callout-border-dark);
     --grid-line: var(--grid-line-dark);
     --border: var(--border-dark);
     --text: var(--text-dark);
@@ -55,12 +66,15 @@
     --button-bg: var(--button-bg-dark);
     --button-bg-hover: var(--button-bg-hover-dark);
     --button-fg: var(--button-fg-dark);
+    --secondary-hover: var(--secondary-hover-dark);
     --shadow: var(--shadow-dark);
   }
 
   @supports (color: light-dark(white, black)) {
     --bg: light-dark(var(--bg-light), var(--bg-dark));
     --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --callout-bg: light-dark(var(--callout-bg-light), var(--callout-bg-dark));
+    --callout-border: light-dark(var(--callout-border-light), var(--callout-border-dark));
     --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
     --border: light-dark(var(--border-light), var(--border-dark));
     --text: light-dark(var(--text-light), var(--text-dark));
@@ -69,6 +83,7 @@
     --button-bg: light-dark(var(--button-bg-light), var(--button-bg-dark));
     --button-bg-hover: light-dark(var(--button-bg-hover-light), var(--button-bg-hover-dark));
     --button-fg: light-dark(var(--button-fg-light), var(--button-fg-dark));
+    --secondary-hover: light-dark(var(--secondary-hover-light), var(--secondary-hover-dark));
   }
 
   color-scheme: light dark;
@@ -99,8 +114,8 @@ body {
 }
 
 .card {
-  width: min(100%, 26rem);
-  padding: 2.75rem 2rem;
+  width: min(100%, 28rem);
+  padding: 2.5rem 2rem;
   border-radius: 1.25rem;
   border: 1px solid var(--border);
   background-color: var(--surface);
@@ -131,6 +146,27 @@ h1 {
   color: var(--muted);
 }
 
+.callout {
+  margin: 0 0 1.5rem;
+  padding: 1.25rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--callout-border);
+  background-color: var(--callout-bg);
+}
+
+.callout h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.callout p {
+  margin: 0 0 1.125rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
 .links {
   display: flex;
   justify-content: center;
@@ -145,16 +181,29 @@ h1 {
   min-height: 2.75rem;
   padding: 0.625rem 1.375rem;
   border-radius: 0.625rem;
-  background-color: var(--button-bg);
-  color: var(--button-fg);
   font-weight: 600;
   font-size: 0.9375rem;
   text-decoration: none;
-  transition: background-color 150ms ease, transform 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
-.button:hover {
+.button-primary {
+  background-color: var(--button-bg);
+  color: var(--button-fg);
+}
+
+.button-primary:hover {
   background-color: var(--button-bg-hover);
+}
+
+.button-secondary {
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--text);
+}
+
+.button-secondary:hover {
+  background-color: var(--secondary-hover);
 }
 
 .button:active {
